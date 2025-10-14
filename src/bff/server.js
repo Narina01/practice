@@ -1,8 +1,11 @@
 import { getUser } from './get-user'
 import { addUser } from './add-user'
-import { createSession } from './create-session'
+import { sessions } from './sessions'
 
 export const server = {
+  async logout(session) {
+    sessions.remove(session)
+  },
   async authorize(authLogin, authPassword) {
     const user = await getUser(authLogin)
 
@@ -12,15 +15,21 @@ export const server = {
         res: null,
       }
     }
-    if (authPassword !== user.userPassword) {
+    if (authPassword !== user.password) {
       return {
         error: 'Неверный пароль',
         res: null,
       }
     }
+
     return {
       error: null,
-      res: createSession(user.role_id),
+      res: {
+        id: user.id,
+        login: user.login,
+        roleId: user.role_id,
+        session: sessions.create(user),
+      },
     }
   },
   async register(regLogin, regPassword) {
@@ -37,7 +46,12 @@ export const server = {
 
     return {
       error: null,
-      res: createSession(user.role_id),
+      res: {
+        id: user.id,
+        login: user.login,
+        roleId: user.role_id,
+        session: sessions.create(user),
+      },
     }
   },
 }

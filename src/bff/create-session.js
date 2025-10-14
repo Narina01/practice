@@ -1,4 +1,4 @@
-import { removeComment } from './session'
+import { removeComment } from './remove-comment'
 import { ROLE } from '../constans'
 
 export const createSession = roleId => {

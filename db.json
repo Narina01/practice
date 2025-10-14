@@ -1,11 +1,11 @@
 {
   "users": [
     {
-      "id": "001",
+      "id": 1,
       "login": "narina",
       "password": "pass123",
       "registed_at": "2024-06-04",
-      "role_id": "0"
+      "role_id": 0
     }
   ],
   "roles": [
@@ -92,3 +92,4 @@
     }
   ]
 }
+
