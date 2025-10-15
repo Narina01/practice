@@ -6,6 +6,27 @@
       "password": "pass123",
       "registed_at": "2024-06-04",
       "role_id": 0
+    },
+    {
+      "login": "fdggffgd",
+      "password": "pass123",
+      "registed_at": "2062-12-07 09:01",
+      "role_id": 2,
+      "id": 2
+    },
+    {
+      "login": "narina1",
+      "password": "qwerty",
+      "registed_at": "2054-07-20 01:46",
+      "role_id": 2,
+      "id": 3
+    },
+    {
+      "login": "ivan",
+      "password": "asdfgh",
+      "registed_at": "2048-12-25 01:59",
+      "role_id": 2,
+      "id": 4
     }
   ],
   "roles": [
@@ -92,4 +113,3 @@
     }
   ]
 }
-

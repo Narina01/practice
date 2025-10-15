@@ -43,14 +43,15 @@ export const server = {
     }
 
     await addUser(regLogin, regPassword)
+    const newUser = await getUser(regLogin)
 
     return {
       error: null,
       res: {
-        id: user.id,
-        login: user.login,
-        roleId: user.role_id,
-        session: sessions.create(user),
+        id: newUser.id,
+        login: newUser.login,
+        roleId: newUser.role_id,
+        session: sessions.create(newUser),
       },
     }
   },

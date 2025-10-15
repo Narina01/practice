@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react'
-import { useDispatch, useStore, useSelector } from 'react-redux'
+import { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link, Navigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { server } from '../bff'
-import { Input, Button, H2 } from '../components'
-import styled from 'styled-components'
+import { AuthFormError, Input, Button, H2 } from '../components'
+import { useResetform } from '../components/hooks'
 import { setUser } from '../action'
 import { selectUserRole } from '../selectors'
 import { ROLE } from '../constans'
+import styled from 'styled-components'
 
 const authFormSchema = yup.object().shape({
   login: yup
@@ -33,13 +34,6 @@ const StyledLink = styled(Link)`
   font-size: 18px;
 `
 
-const ErrorMessage = styled.div`
-  background-color: #fcadad;
-  font-size: 18px;
-  margin: 10px 0 0;
-  padding: 10px;
-`
-
 const AuthorizationContainer = ({ className }) => {
   const {
     register,
@@ -58,21 +52,9 @@ const AuthorizationContainer = ({ className }) => {
 
   const [serverError, setServerError] = useState(null)
 
-  const store = useStore()
   const roleId = useSelector(selectUserRole)
 
-  useEffect(() => {
-    let currentWasLogout = store.getState().app.wasLogout
-
-    return store.subscribe(() => {
-      let previousWasLogout = currentWasLogout
-      currentWasLogout = store.getState().app.wasLogout
-
-      if (currentWasLogout !== previousWasLogout) {
-        reset()
-      }
-    })
-  }, [reset, store])
+  useResetform(reset)
 
   const onSubmit = ({ login, password }) => {
     server.authorize(login, password).then(({ error, res }) => {
@@ -112,7 +94,7 @@ const AuthorizationContainer = ({ className }) => {
         <Button type="submit" disabled={!!formError}>
           Войти
         </Button>
-        {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+        {errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
         <StyledLink to="/register">Регистрация</StyledLink>
       </form>
     </div>
