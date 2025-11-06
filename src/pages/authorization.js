@@ -6,7 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { server } from '../bff'
 import { AuthFormError, Input, Button, H2 } from '../components'
-import { useResetform } from '../components/hooks'
+import { useResetForm } from '../components/hooks'
 import { setUser } from '../action'
 import { selectUserRole } from '../selectors'
 import { ROLE } from '../constans'
@@ -54,7 +54,7 @@ const AuthorizationContainer = ({ className }) => {
 
   const roleId = useSelector(selectUserRole)
 
-  useResetform(reset)
+  useResetForm(reset)
 
   const onSubmit = ({ login, password }) => {
     server.authorize(login, password).then(({ error, res }) => {
@@ -62,7 +62,8 @@ const AuthorizationContainer = ({ className }) => {
         setServerError(`Ошибка запроса, ${error}`)
         return
       }
-      dispatch(setUser(res))
+
+      dispatch(setUser(res.user))
     })
   }
 
