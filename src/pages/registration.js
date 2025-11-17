@@ -59,7 +59,8 @@ const RegistrationContainer = ({ className }) => {
         setServerError(`Ошибка запроса, ${error}`)
         return
       }
-      dispatch(setUser(res.user))
+      dispatch(setUser(res))
+      sessionStorage.setItem('userData', JSON.stringify(res))
     })
   }
 
