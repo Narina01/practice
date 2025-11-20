@@ -3,7 +3,7 @@ import { ACTION_TYPE } from '../action'
 const initialPostState = {
   id: '',
   title: '',
-  imageUrl: '',
+  imageUrl: null,
   content: '',
   publishedAt: '',
   comments: [],

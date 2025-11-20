@@ -1,7 +1,26 @@
 import styled from 'styled-components'
 import { Icon } from '../../../../../components'
+import { removeCommentAsync } from '../../../../../action/remove-comment-async'
+import { useDispatch } from 'react-redux'
+import { useServerRequest } from '../../../../../components/hooks'
+import { openModal, CLOSE_MODAL } from '../../../../../action'
 
-const CommentContainer = ({ className, id, author, publishedAt, content }) => {
+const CommentContainer = ({ className, postId, id, author, publishedAt, content }) => {
+  const dispatch = useDispatch()
+  const requestServer = useServerRequest()
+
+  const onCommentRemove = id => {
+    dispatch(
+      openModal({
+        text: 'Удалить комментарий?',
+        onConfirm: () => {
+          dispatch(removeCommentAsync(requestServer, id, postId))
+          dispatch(CLOSE_MODAL)
+        },
+        onCancel: () => dispatch(CLOSE_MODAL),
+      }),
+    )
+  }
   return (
     <div className={className}>
       <div className="comment">
@@ -22,7 +41,12 @@ const CommentContainer = ({ className, id, author, publishedAt, content }) => {
         </div>
         <div className="comment-text">{content}</div>
       </div>
-      <Icon id="fa-trash-o" size="21px" margin=" 0 0 0 10px" onClick={() => {}} />
+      <Icon
+        id="fa-trash-o"
+        size="21px"
+        margin=" 0 0 0 10px"
+        onClick={() => onCommentRemove(id)}
+      />
     </div>
   )
 }
@@ -37,7 +61,7 @@ export const Comment = styled(CommentContainer)`
     border: 1px solid #000;
   }
 
-  & .imformation-panel {
+  & .information-panel {
     display: flex;
     justify-content: space-between;
   }

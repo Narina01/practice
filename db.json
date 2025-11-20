@@ -114,39 +114,11 @@
       "content": "второй комментарий"
     },
     {
-      "id": "b945",
       "author_id": "1",
       "post_id": "001",
-      "published_at": "2063-04-08 10:35",
-      "content": "третий комментарий"
-    },
-    {
-      "id": "56ab",
-      "author_id": "1",
-      "post_id": "001",
-      "published_at": "2056-06-01 08:47",
-      "content": "четвертый комментарий"
-    },
-    {
-      "id": "b267",
-      "author_id": "1",
-      "post_id": "001",
-      "published_at": "2036-05-10 10:01",
-      "content": "пятый комментарий"
-    },
-    {
-      "id": "bbf5",
-      "author_id": "1",
-      "post_id": "001",
-      "published_at": "2054-12-09 01:58",
-      "content": "шестой"
-    },
-    {
-      "id": "c26f",
-      "author_id": "1",
-      "post_id": "001",
-      "published_at": "2059-10-23 18:10",
-      "content": "седьмой "
+      "published_at": "2035-06-15 18:00",
+      "content": "третий комментарий",
+      "id": "EW7aHcZ"
     }
   ],
   "sessions": [
@@ -384,6 +356,28 @@
         "registeredAt": "2024-06-04",
         "roleId": 0
       }
+    },
+    {
+      "id": "8555",
+      "hash": "0.67287709369852544138979055787785910069942474365234",
+      "user": {
+        "id": "1",
+        "login": "narina",
+        "password": "pass123",
+        "registeredAt": "2024-06-04",
+        "roleId": 0
+      }
+    },
+    {
+      "hash": "0.79736748725467399001587409657076932489871978759766",
+      "user": {
+        "id": "1",
+        "login": "narina",
+        "password": "pass123",
+        "registeredAt": "2024-06-04",
+        "roleId": 0
+      },
+      "id": "vcgcd3o"
     }
   ]
 }

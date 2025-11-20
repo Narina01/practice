@@ -6,6 +6,7 @@ import { Authorization, Registration, Users } from './pages'
 import { setUser } from './action'
 import { Post } from './pages/post/post'
 import styled from 'styled-components'
+import { Modal } from './components/modal/modal'
 
 const AppColumn = styled.div`
   display: flex;
@@ -55,6 +56,7 @@ export const Blog = () => {
         </Routes>
       </Page>
       <Footer />
+      <Modal />
     </AppColumn>
   )
 }
