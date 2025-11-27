@@ -7,6 +7,6 @@
   "singleQuote": true,
   "arrowParens": "avoid",
   "trailingComma": "all",
-  "endOfLine": "crlf",
+  "endOfLine": "lf",
   "quoteProps": "as-needed"
 }
