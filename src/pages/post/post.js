@@ -1,27 +1,41 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { PostContent, Comments, PostForm } from './components'
 import { useMatch, useParams } from 'react-router-dom'
 import { useServerRequest } from '../../components/hooks'
+import { RESET_POST_DATA } from '../../action'
 import styled from 'styled-components'
 import { loadPostAsync } from '../../action/load-post-async'
 import { selectPost } from '../../selectors'
 
-
 const PostContainer = ({ className }) => {
   const dispatch = useDispatch()
   const params = useParams()
+  const isCreatng = useMatch('/post')
   const isEditing = useMatch('/post/:id/edit')
   const requestServer = useServerRequest()
   const post = useSelector(selectPost)
 
+  
+
+  useLayoutEffect(() => {
+
+    dispatch(RESET_POST_DATA)
+  }, [dispatch, isCreatng])
+
+
+
+
   useEffect(() => {
+    if (isCreatng) {
+      return
+    }
     dispatch(loadPostAsync(requestServer, params.id))
-  }, [dispatch, requestServer, params.id])
+  }, [dispatch, requestServer, params.id, isCreatng])
 
   return (
     <div className={className}>
-      {isEditing ? (
+      {isCreatng || isEditing ? (
         <PostForm post={post} />
       ) : (
         <>

@@ -47,7 +47,7 @@ export const Modal = styled(ModalContainer)`
   & .overlay {
     position: absolute;
     background-color: rgba(0, 0, 0, 0.7);
-    width: 1000px;
+    width: 100%;
     height: 100%;
   }
 

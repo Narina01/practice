@@ -7,14 +7,14 @@ const PostContentContainer = ({
   className,
   post: { id, title, imageUrl, content, publishedAt },
 }) => {
-
-const navigate = useNavigate()
+  const navigate = useNavigate()
 
   return (
     <div className={className}>
       <img src={imageUrl} alt={title} />
       <H2>{title}</H2>
       <SpecialPanel
+        id={id}
         publishedAt={publishedAt}
         margin="-20px 0 20px"
         editButton={
