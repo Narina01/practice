@@ -98,7 +98,15 @@
       "id": "118_U9R"
     }
   ],
-  "comments": [],
+  "comments": [
+    {
+      "author_id": "1",
+      "post_id": "002",
+      "published_at": "2047-09-30 06:21",
+      "content": "comment",
+      "id": 1
+    }
+  ],
   "sessions": [
     {
       "id": "8285",
