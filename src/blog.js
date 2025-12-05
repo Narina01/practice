@@ -20,6 +20,7 @@ const AppColumn = styled.div`
 
 const Page = styled.div`
   padding: 0 40px 40px 40px;
+  flex-grow: 1;
 `
 
 export const Blog = () => {

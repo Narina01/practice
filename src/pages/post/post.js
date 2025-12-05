@@ -11,31 +11,31 @@ import { selectPost } from '../../selectors'
 const PostContainer = ({ className }) => {
   const dispatch = useDispatch()
   const params = useParams()
-  const isCreatng = useMatch('/post')
+  const isCreating = useMatch('/post')
   const isEditing = useMatch('/post/:id/edit')
   const requestServer = useServerRequest()
   const post = useSelector(selectPost)
 
-  
+
 
   useLayoutEffect(() => {
 
     dispatch(RESET_POST_DATA)
-  }, [dispatch, isCreatng])
+  }, [dispatch, isCreating, isEditing])
 
 
 
 
   useEffect(() => {
-    if (isCreatng) {
+    if (isCreating) {
       return
     }
     dispatch(loadPostAsync(requestServer, params.id))
-  }, [dispatch, requestServer, params.id, isCreatng])
+  }, [dispatch, requestServer, params.id, isCreating])
 
   return (
     <div className={className}>
-      {isCreatng || isEditing ? (
+      {isCreating || isEditing ? (
         <PostForm post={post} />
       ) : (
         <>
