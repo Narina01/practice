@@ -30,5 +30,5 @@ export const Header = styled(HeaderContainer)`
   padding: 20px 40px;
   background-color: #fff;
   box-shadow: 0px -2px 17px #000;
-  /* z-index: 100; */
+  z-index: 100;
 `
