@@ -481,6 +481,28 @@
         "roleId": 0
       },
       "id": "8U-Of1J"
+    },
+    {
+      "hash": "0.18642406888712970136623425787547603249549865722656",
+      "user": {
+        "id": "1",
+        "login": "narina",
+        "password": "pass123",
+        "registeredAt": "2024-06-04",
+        "roleId": 0
+      },
+      "id": "Sg9fye8"
+    },
+    {
+      "hash": "0.76093965888079373449670583795523270964622497558594",
+      "user": {
+        "id": "3",
+        "login": "ivan",
+        "password": "asdfgh",
+        "registeredAt": "2048-12-25 01:59",
+        "roleId": 2
+      },
+      "id": "xxhqmUE"
     }
   ]
 }

@@ -1,10 +1,11 @@
 import { Route, Routes } from 'react-router-dom'
 import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { Header, Footer } from './components'
+import { Error, Header, Footer } from './components'
 import { Authorization, Main, Registration, Users } from './pages'
 import { setUser } from './action'
 import { Post } from './pages/post/post'
+import { ERROR } from './bff/constans'
 import styled from 'styled-components'
 import { Modal } from './components/modal/modal'
 
@@ -53,7 +54,7 @@ export const Blog = () => {
           <Route path="/post" element={<Post />} />
           <Route path="/post/:id" element={<Post />} />
           <Route path="/post/:id/edit" element={<Post />} />
-          <Route path="*" element={<div>Ошибка</div>} />
+          <Route path="*" element={<Error error={ERROR.PAGE_NOT_EXIST} />} />
         </Routes>
       </Page>
       <Footer />
