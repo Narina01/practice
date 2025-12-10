@@ -63,8 +63,8 @@ const AuthorizationContainer = ({ className }) => {
         return
       }
 
-      dispatch(setUser(res))
-      sessionStorage.setItem('userData', JSON.stringify(res))
+      dispatch(setUser(res.user))
+      sessionStorage.setItem('userData', JSON.stringify(res.user))
     })
   }
 

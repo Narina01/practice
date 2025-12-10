@@ -1,6 +1,7 @@
-import { getComments, addComment, getPost } from '../api'
+import { addComment, getPost } from '../api'
 import { ROLE } from '../constans'
 import { sessions } from '../sessions'
+import { getPostCommentWithAuthor } from '../utils'
 
 export const addPostComment = async (hash, postId, userId, content) => {
   const accessRoles = [ROLE.ADMIN, ROLE.MODERATOR, ROLE.READER]
@@ -17,13 +18,13 @@ export const addPostComment = async (hash, postId, userId, content) => {
 
   const post = await getPost(postId)
 
-  const comments = await getComments(postId)
+  const commentsWithAuthor = await getPostCommentWithAuthor(postId)
 
   return {
     error: null,
     res: {
       ...post,
-      comments,
+      comments: commentsWithAuthor,
     },
   }
 }

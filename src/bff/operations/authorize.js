@@ -22,10 +22,12 @@ export const authorize = async (authLogin, authPassword) => {
   return {
     error: null,
     res: {
-      id,
-      login,
-      roleId,
-      session: sessions.create(user),
+      user: {
+        id,
+        login,
+        roleId,
+        session: sessions.create(user),
+      },
     },
   }
 }

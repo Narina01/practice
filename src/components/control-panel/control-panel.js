@@ -6,6 +6,7 @@ import styled from 'styled-components'
 import { ROLE } from '../../constans'
 import { selectUserLogin, selectUserRole, selectUserSession } from '../../selectors'
 import { logout } from '../../action'
+import { checkAccess } from '../../bff/utils'
 
 const RightAligned = styled.div`
   display: flex;
@@ -25,10 +26,15 @@ const ControlPanelContainer = ({ className }) => {
   const login = useSelector(selectUserLogin)
   const session = useSelector(selectUserSession)
 
+
+
   const onLogout = () => {
     dispatch(logout(session))
     sessionStorage.removeItem('userData')
   }
+
+  const isAdmin = checkAccess([ROLE.ADMIN], roleId)
+
   return (
     <div className={className}>
       <RightAligned>
@@ -46,12 +52,17 @@ const ControlPanelContainer = ({ className }) => {
       </RightAligned>
       <RightAligned>
         <Icon id="fa-backward" margin="10px 0 0 0" onClick={() => navigate(-1)} />
-        <Link to="/post">
-          <Icon id="fa-file-text-o" margin="10px 0 0 16px" />
-        </Link>
-        <Link to="/users">
-          <Icon id="fa-users" margin="10px 0 0 16px" />
-        </Link>
+        {isAdmin && (
+          <>
+            <Link to="/post">
+              <Icon id="fa-file-text-o" margin="10px 0 0 16px" />
+            </Link>
+
+            <Link to="/users">
+              <Icon id="fa-users" margin="10px 0 0 16px" />
+            </Link>
+          </>
+        )}
       </RightAligned>
     </div>
   )

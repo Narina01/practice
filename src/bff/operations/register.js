@@ -20,7 +20,7 @@ export const register = async (regLogin, regPassword) => {
       user: {
         id: newUser.id,
         login: newUser.login,
-        roleId: newUser.role_id,
+        roleId: newUser.roleId,
         session: sessions.create(newUser),
       },
     },

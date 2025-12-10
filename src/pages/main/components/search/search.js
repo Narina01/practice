@@ -1,10 +1,14 @@
 import styled from 'styled-components'
 import { Icon, Input } from '../../../../components'
 
-const SearchContainer = ({ className, searchFhrase, onChange}) => {
+const SearchContainer = ({ className, searchFhrase, onChange }) => {
   return (
     <div className={className}>
-      <Input value={searchFhrase} placeholder="Поиск по загаловкам..." onChange={onChange} />
+      <Input
+        value={searchFhrase}
+        placeholder="Поиск по заголовкам..."
+        onChange={onChange}
+      />
       <Icon inactive={true} id="fa-search" size="21px" />
     </div>
   )
