@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
+import PropTypes from 'prop-types'
 import { useNavigate } from 'react-router-dom'
 import { openModal, removePostAsync, CLOSE_MODAL } from '../../../../action'
 import { Icon } from '../../../../components'
@@ -40,17 +41,17 @@ const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
         {publishedAt}
       </div>
       {isAdmin && (
-      <div className="buttons">
-        {editButton}
-        {publishedAt && (
-          <Icon
-            id="fa-trash-o"
-            size="21px"
-            margin="0 0 0 7px"
-            onClick={() => onPostRemove(id)}
-          />
-        )}
-      </div>
+        <div className="buttons">
+          {editButton}
+          {publishedAt && (
+            <Icon
+              id="fa-trash-o"
+              size="21px"
+              margin="0 0 0 7px"
+              onClick={() => onPostRemove(id)}
+            />
+          )}
+        </div>
       )}
     </div>
   )
@@ -74,3 +75,8 @@ export const SpecialPanel = styled(SpecialPanelContainer)`
     top: -1px;
   }
 `
+SpecialPanel.propTypes = {
+  id: PropTypes.string.isRequired,
+  publishedAt: PropTypes.string.isRequired,
+  editButton: PropTypes.node.isRequired,
+}

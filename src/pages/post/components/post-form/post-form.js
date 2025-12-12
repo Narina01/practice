@@ -7,6 +7,7 @@ import { SpecialPanel } from '../special-panel.js/special-panel'
 import styled from 'styled-components'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+import { PROP_TYPE } from '../../../../bff/constans'
 
 const PostFormContainer = ({
   className,
@@ -34,7 +35,7 @@ const PostFormContainer = ({
         title: titleValue,
         content: newContent,
       }),
-    ).then(({id}) => navigate(`/post/${id}`))
+    ).then(({ id }) => navigate(`/post/${id}`))
   }
 
   const onImageChange = ({ target }) => setImageUrlValue(target.value)
@@ -53,6 +54,7 @@ const PostFormContainer = ({
       <div
         ref={contentRef}
         contentEditable={true}
+        suppressContentEditableWarning={true}
         suppressHydrationWarning={true}
         className="post-text"
       >
@@ -75,3 +77,6 @@ export const PostForm = styled(PostFormContainer)`
     white-space: pre-line;
   }
 `
+PostForm.propTypes = {
+  post: PROP_TYPE.POST.isRequired,
+}

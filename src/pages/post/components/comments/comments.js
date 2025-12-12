@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import { Comment } from './components'
 import { useServerRequest } from '../../../../components/hooks'
@@ -7,6 +8,7 @@ import { addCommentAsync } from '../../../../action'
 import styled from 'styled-components'
 import { Icon } from '../../../../components'
 import { ROLE } from '../../../../constans'
+import { PROP_TYPE } from '../../../../bff/constans'
 
 const CommentsContainer = ({ className, comments, postId }) => {
   const [newComment, setNewComment] = useState('')
@@ -21,7 +23,7 @@ const CommentsContainer = ({ className, comments, postId }) => {
   }
 
   const isGuest = userRole === ROLE.GUEST
-  
+
   return (
     <div className={className}>
       {!isGuest && (
@@ -75,3 +77,7 @@ export const Comments = styled(CommentsContainer)`
     font-size: 18px;
   }
 `
+Comments.propTypes = {
+  comments: PropTypes.arrayOf(PROP_TYPE.COMMENT).isRequired,
+  postId: PropTypes.string.isRequired,
+}

@@ -1,6 +1,7 @@
+import PropTypes from 'prop-types'
 import styled from 'styled-components'
 
-const IconContainer = ({ className, id, inactive,...props }) => (
+const IconContainer = ({ className, id, inactive, ...props }) => (
   <div className={className} {...props}>
     <i className={`fa ${id}`} aria-hidden="true"></i>
   </div>
@@ -15,3 +16,7 @@ export const Icon = styled(IconContainer)`
     cursor: ${({ isactive }) => (isactive ? 'default' : 'pointer')};
   }
 `
+Icon.propTypes = {
+  id: PropTypes.string.isRequired,
+  inactive: PropTypes.bool,
+}
